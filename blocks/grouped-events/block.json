@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "site-events/grouped-events",
+	"version": "0.4.1",
+	"title": "Grouped Events",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Shows upcoming Event occurrences grouped by month and week.",
+	"textdomain": "site-events",
+	"editorScript": "site-events-grouped-events-editor",
+	"style": "file:../../assets/grouped-events.css",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"multiple": false
+	}
+}

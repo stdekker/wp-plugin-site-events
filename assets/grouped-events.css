@@ -1,0 +1,109 @@
+.site-events-calendar {
+	--site-events-border: color-mix(in srgb, currentColor 20%, transparent);
+	--site-events-muted: color-mix(in srgb, currentColor 68%, transparent);
+
+	width: 100%;
+}
+
+.site-events-month + .site-events-month {
+	margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.site-events-month__title {
+	margin-block: 0 clamp(1.25rem, 3vw, 2rem);
+}
+
+.site-events-week + .site-events-week {
+	margin-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+
+.site-events-week__title {
+	padding-block-end: 0.65rem;
+	margin-block: 0;
+	color: var(--site-events-muted);
+	border-block-end: 1px solid var(--site-events-border);
+	font-size: 1rem;
+}
+
+.site-events-day {
+	margin-block-start: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.site-events-day__title {
+	margin: 0;
+	font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.site-events-day__occurrences,
+.site-events-occurrence__categories {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.site-events-occurrence {
+	padding-block: clamp(1rem, 2.5vw, 1.5rem);
+	border-block-end: 1px solid var(--site-events-border);
+}
+
+.site-events-occurrence__content {
+	display: grid;
+	grid-template-columns: minmax(12rem, 1fr) minmax(8rem, auto);
+	gap: 0.5rem clamp(1rem, 3vw, 2rem);
+	align-items: baseline;
+}
+
+.site-events-occurrence__content--has-time {
+	grid-template-columns: minmax(8rem, 12rem) minmax(12rem, 1fr) minmax(8rem, auto);
+}
+
+.site-events-occurrence__time,
+.site-events-occurrence__title {
+	margin: 0;
+}
+
+.site-events-occurrence__time {
+	color: var(--site-events-muted);
+	white-space: nowrap;
+}
+
+.site-events-occurrence__time span {
+	margin-inline: 0.2em;
+}
+
+.site-events-occurrence__title {
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.site-events-occurrence__title a {
+	color: inherit;
+}
+
+.site-events-occurrence__categories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.75rem;
+	justify-content: flex-end;
+}
+
+.site-events-calendar__empty {
+	padding-block: clamp(1.5rem, 4vw, 3rem);
+	margin: 0;
+}
+
+@media (max-width: 700px) {
+	.site-events-archive > .wp-block-query-title,
+	.site-events-archive > .site-events-calendar {
+		width: calc(100% - 2rem);
+		margin-inline: auto;
+	}
+
+	.site-events-occurrence__content,
+	.site-events-occurrence__content--has-time {
+		grid-template-columns: 1fr;
+	}
+
+	.site-events-occurrence__categories {
+		justify-content: flex-start;
+	}
+}
